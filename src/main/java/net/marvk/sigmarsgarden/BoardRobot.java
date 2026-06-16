@@ -41,7 +41,7 @@ public class BoardRobot {
             saveToSolvedBoards(screenCapture());
         }
         System.out.println("CAPTURED BOARD");
-        final Board board = new BoardVision().readBoard(ImageUtil.monochrome(capture));
+        final Board board = new BoardVision().readBoard(capture);
         System.out.println("READ BOARD");
 
         System.out.println(board);

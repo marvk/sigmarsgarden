@@ -79,6 +79,6 @@ public enum Tile {
 
     private BufferedImage readTileImage(final int id) throws IOException {
         final String name = name().toLowerCase(Locale.ROOT);
-        return ImageUtil.loadImageMonochrome(Paths.get("tiles/%s_%d.png".formatted(name, id)));
+        return ImageUtil.loadImage(Paths.get("tiles/%s_%d.png".formatted(name, id)));
     }
 }
