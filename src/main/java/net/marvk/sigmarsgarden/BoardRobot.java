@@ -30,20 +30,21 @@ public class BoardRobot {
     }
 
     private void solveOnce() throws IOException {
-        System.out.println("NEW GAME");
+        // Click new game
         robot.mouseMove(870, 886);
         click();
+        System.out.println("STARTED NEW GAME");
+        // wait for generation
         robot.delay(4750);
-        System.out.println("CAPTURING BOARD...");
         final BufferedImage capture = screenCapture();
         if (saveCaptures) {
             saveToSolvedBoards(screenCapture());
         }
         System.out.println("CAPTURED BOARD");
-
-        System.out.println("READING BOARD...");
-        final Board board = new BoardVision().readBoard(ImageUtil.monochrome(capture));
+        final Board board = new BoardVision().readBoard(capture);
         System.out.println("READ BOARD");
+
+        System.out.println(board);
 
         final ExecutorService executor = Executors.newSingleThreadExecutor();
         final BoardSolver boardSolver = new BoardSolver();
@@ -56,7 +57,7 @@ public class BoardRobot {
             System.out.println("SOLVED IN %s WITH %d ITERATIONS".formatted(Duration.between(start, LocalDateTime.now()), boardSolver.getIterations()));
             System.out.println("EXECUTING...");
             executeSolution(solution);
-            System.out.println("WE HOPEFULLY DID IT");
+            System.out.println("WE DID IT!");
             robot.delay(100);
         } catch (InterruptedException | TimeoutException | ExecutionException ignored) {
             System.out.println("FAILED TO SOLVE IN DUE TIME");
@@ -100,14 +101,14 @@ public class BoardRobot {
             for (final Hex hex : hexes) {
                 robot.mouseMove(screenX(hex), screenY(hex));
                 click();
-                robot.delay(10);
+                robot.delay(20);
             }
         }
     }
 
     private void click() {
         robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
-        robot.delay(10);
+        robot.delay(20);
         robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
     }
 

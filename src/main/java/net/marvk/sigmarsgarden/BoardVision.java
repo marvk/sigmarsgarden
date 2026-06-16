@@ -49,32 +49,33 @@ public class BoardVision {
     private static double compare(final Mat mat1, final Mat mat2) {
         final Mat score = new Mat();
 
-        Imgproc.matchTemplate(adjust(mat1), adjust(mat2), score, Imgproc.TM_CCOEFF_NORMED);
+        // Imgproc.matchTemplate(adjust(mat1), adjust(mat2), score, Imgproc.TM_CCOEFF_NORMED);
+        Imgproc.matchTemplate(mat1, mat2, score, Imgproc.TM_CCOEFF_NORMED);
 
         return Core.minMaxLoc(score).maxVal;
     }
 
-    private static Mat adjust(final Mat input) {
-        final Mat equalized = new Mat(input.rows(), input.cols(), input.type());
+    // private static Mat adjust(final Mat input) {
+    //     final Mat equalized = new Mat(input.rows(), input.cols(), input.type());
 
-        Imgproc.equalizeHist(input, equalized);
+    //     Imgproc.equalizeHist(input, equalized);
 
-        for (int j = 0; j < equalized.rows(); j++) {
-            for (int i = 0; i < equalized.cols(); i++) {
-                final double[] pixel = equalized.get(j, i);
+    //     for (int j = 0; j < equalized.rows(); j++) {
+    //         for (int i = 0; i < equalized.cols(); i++) {
+    //             final double[] pixel = equalized.get(j, i);
 
-                pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(230 - pixel[0], 0)), 1.1));
-                pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(255 - pixel[0], 0)), 1.1));
-                pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(255 - pixel[0], 0)), 1.1));
+    //             pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(230 - pixel[0], 0)), 1.1));
+    //             pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(255 - pixel[0], 0)), 1.1));
+    //             pixel[0] = clamp(0, 255, 255 - Math.pow((Math.max(255 - pixel[0], 0)), 1.1));
 
-                equalized.put(j, i, pixel);
-            }
-        }
+    //             equalized.put(j, i, pixel);
+    //         }
+    //     }
 
-        return equalized;
-    }
+    //     return equalized;
+    // }
 
-    private static double clamp(final double min, final double max, final double value) {
-        return Math.max(Math.min(value, max), min);
-    }
+    // private static double clamp(final double min, final double max, final double value) {
+    //     return Math.max(Math.min(value, max), min);
+    // }
 }

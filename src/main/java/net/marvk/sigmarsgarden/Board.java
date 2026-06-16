@@ -20,6 +20,24 @@ public class Board {
         return new Hash();
     }
 
+    @Override
+    public String toString() {
+        String sBoard = "";
+        int space = -(this.board.length/2);
+        for (Tile[] row: this.board){
+            sBoard+=" ".repeat(Math.abs(space++))+"|";
+            for (Tile cell: row){
+                if (cell==Tile.EMPTY){
+                    sBoard+="  ";
+                } else {
+                    sBoard+=cell.name().charAt(0)+" ";
+                }
+            }
+            sBoard+="|\n";
+        }
+        return sBoard;
+    }
+
     public boolean isSolved() {
         for (final Tile[] tiles : board) {
             for (final Tile tile : tiles) {
@@ -240,9 +258,9 @@ public class Board {
                      .allMatch(move.tiles::contains);
     }
 
-    private List<Tile> getTiles(final Move move) {
-        return getTiles(move.hexes);
-    }
+    // private List<Tile> getTiles(final Move move) {
+    //     return getTiles(move.hexes);
+    // }
 
     private List<Tile> getTiles(final List<Hex> hexes) {
         return hexes.stream().map(this::get).collect(Collectors.toList());
