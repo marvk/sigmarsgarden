@@ -21,7 +21,7 @@ public class BoardRobot {
 
     public static void main(final String[] args) throws Exception {
         OpenCV.loadLocally();
-        new BoardRobot(false).solveOnce();
+        new BoardRobot(false).solveIndefinitely();
     }
 
     public BoardRobot(final boolean saveCaptures) throws AWTException {
@@ -46,27 +46,27 @@ public class BoardRobot {
 
         System.out.println(board);
 
-        // final ExecutorService executor = Executors.newSingleThreadExecutor();
-        // final BoardSolver boardSolver = new BoardSolver();
-        // final Future<List<Board.Move>> solutionFuture = executor.submit(() -> getSolution(board, boardSolver));
+        final ExecutorService executor = Executors.newSingleThreadExecutor();
+        final BoardSolver boardSolver = new BoardSolver();
+        final Future<List<Board.Move>> solutionFuture = executor.submit(() -> getSolution(board, boardSolver));
 
-        // try {
-        //     System.out.println("SOLVING...");
-        //     final LocalDateTime start = LocalDateTime.now();
-        //     final List<Board.Move> solution = solutionFuture.get(10, TimeUnit.SECONDS);
-        //     System.out.println("SOLVED IN %s WITH %d ITERATIONS".formatted(Duration.between(start, LocalDateTime.now()), boardSolver.getIterations()));
-        //     System.out.println("EXECUTING...");
-        //     executeSolution(solution);
-        //     System.out.println("WE HOPEFULLY DID IT");
-        //     robot.delay(100);
-        // } catch (InterruptedException | TimeoutException | ExecutionException ignored) {
-        //     System.out.println("FAILED TO SOLVE IN DUE TIME");
-        //     solutionFuture.cancel(true);
-        // } finally {
-        //     if (saveCaptures) {
-        //         saveToSolvedBoards(screenCapture());
-        //     }
-        // }
+        try {
+            System.out.println("SOLVING...");
+            final LocalDateTime start = LocalDateTime.now();
+            final List<Board.Move> solution = solutionFuture.get(10, TimeUnit.SECONDS);
+            System.out.println("SOLVED IN %s WITH %d ITERATIONS".formatted(Duration.between(start, LocalDateTime.now()), boardSolver.getIterations()));
+            System.out.println("EXECUTING...");
+            executeSolution(solution);
+            System.out.println("WE DID IT!");
+            robot.delay(100);
+        } catch (InterruptedException | TimeoutException | ExecutionException ignored) {
+            System.out.println("FAILED TO SOLVE IN DUE TIME");
+            solutionFuture.cancel(true);
+        } finally {
+            if (saveCaptures) {
+                saveToSolvedBoards(screenCapture());
+            }
+        }
     }
 
     public void solveIndefinitely() throws IOException {
@@ -101,14 +101,14 @@ public class BoardRobot {
             for (final Hex hex : hexes) {
                 robot.mouseMove(screenX(hex), screenY(hex));
                 click();
-                robot.delay(10);
+                robot.delay(20);
             }
         }
     }
 
     private void click() {
         robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
-        robot.delay(10);
+        robot.delay(20);
         robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
     }
 
